@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://olrcstudio.com/sitemap.xml
