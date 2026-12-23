@@ -58,6 +58,12 @@ a{color:#1F2A44}a:hover{color:#8A6D2B}
 .caret{display:inline-block;width:2px;height:1.1em;background:#1F2A44;vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion: reduce){.caret{animation:none}.card{transition:none}}
+.fx{height:340px;background:#F1E8D4;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.fx-ph{position:relative;width:155px;aspect-ratio:560/1180;filter:drop-shadow(0 12px 22px rgba(31,42,68,.18))}
+.fx-ph img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
+.fx-ph img+img{opacity:0;animation:fxB 7s ease-in-out infinite}
+@keyframes fxB{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.fx-ph img+img{animation:none;opacity:1}}
 .shot{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
@@ -191,36 +197,45 @@ a{color:#1F2A44}a:hover{color:#8A6D2B}
 <h2 style="margin:0;font-size:clamp(30px, 5vw, 40px);font-weight:700;letter-spacing:-0.02em;max-width:640px">Ce qui t'accompagne partout.</h2>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px">
-<div class="card rv">
+<div class="card rv" style="padding:0;overflow:hidden;gap:0">
+<div class="fx"><div class="fx-ph" role="img" aria-label="Minuteur Focus de PAMYA, prêt puis lancé"><img src="f-focus1.webp" alt="" loading="lazy"><img src="f-focus2.webp" alt="" loading="lazy"></div></div>
+<div style="padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px">
 <div style="display:flex;align-items:center;gap:14px">
 <span style="flex:none;width:48px;height:48px;border-radius:50%;background:#F1E8D4;color:#1F2A44;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4 M12 14l3-3 M20 14a8 8 0 1 1-16 0a8 8 0 1 1 16 0"/></svg></span>
 <h3 style="margin:0;min-width:0;font-size:19px;font-weight:700">Focus</h3>
 </div>
 <p style="margin:0;font-size:16px;line-height:1.55;color:#3A4560">Un minuteur pour te concentrer, avec une notification à la fin, même app fermée.</p>
 </div>
-
-<div class="card rv">
+</div>
+<div class="card rv" style="padding:0;overflow:hidden;gap:0">
+<div class="fx"><div class="fx-ph" role="img" aria-label="Widget PAMYA sur l’écran d’accueil, une action se coche"><img src="f-widget-a.webp" alt="" loading="lazy"><img src="f-widget-b.webp" alt="" loading="lazy"></div></div>
+<div style="padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px">
 <div style="display:flex;align-items:center;gap:14px">
 <span style="flex:none;width:48px;height:48px;border-radius:50%;background:#F1E8D4;color:#1F2A44;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 3h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 13h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z M4 13h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/></svg></span>
 <h3 style="margin:0;min-width:0;font-size:19px;font-weight:700">Widgets et calendriers</h3>
 </div>
 <p style="margin:0;font-size:16px;line-height:1.55;color:#3A4560">Ta journée sur l’écran d’accueil, synchronisée avec Google Agenda et ton calendrier Apple.</p>
 </div>
-
-<div class="card rv">
+</div>
+<div class="card rv" style="padding:0;overflow:hidden;gap:0">
+<div class="fx"><div class="fx-ph" role="img" aria-label="Saisie d’un lieu avec suggestions, puis la carte avec le bouton Y aller"><img src="f-lieu2.webp" alt="" loading="lazy"><img src="f-lieu3.webp" alt="" loading="lazy"></div></div>
+<div style="padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px">
 <div style="display:flex;align-items:center;gap:14px">
 <span style="flex:none;width:48px;height:48px;border-radius:50%;background:#F1E8D4;color:#1F2A44;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z M15 10a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg></span>
 <h3 style="margin:0;min-width:0;font-size:19px;font-weight:700">Lieux</h3>
 </div>
 <p style="margin:0;font-size:16px;line-height:1.55;color:#3A4560">Ajoute un lieu à une carte : l’adresse se complète pendant que tu tapes, et « Y aller » lance l’itinéraire.</p>
 </div>
-
-<div class="card rv">
+</div>
+<div class="card rv" style="padding:0;overflow:hidden;gap:0">
+<div class="fx"><div class="fx-ph" role="img" aria-label="Choix du groupe Famille, puis la carte partagée"><img src="f-share1.webp" alt="" loading="lazy"><img src="f-share2.webp" alt="" loading="lazy"></div></div>
+<div style="padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px">
 <div style="display:flex;align-items:center;gap:14px">
 <span style="flex:none;width:48px;height:48px;border-radius:50%;background:#F1E8D4;color:#1F2A44;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
 <h3 style="margin:0;min-width:0;font-size:19px;font-weight:700">Listes partagées</h3>
 </div>
 <p style="margin:0;font-size:16px;line-height:1.55;color:#3A4560">Partage une liste avec tes proches : chacun voit les mêmes cartes, à jour.</p>
+</div>
 </div>
 </div>
 </div>
