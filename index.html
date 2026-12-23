@@ -278,7 +278,8 @@ box.style.transform='scale('+(tall?1:sc)+')';
 var p=1;
 if(!tall){var r=sec.getBoundingClientRect();p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-vh)));}
 var at=p*(shots.length-1);
-for(var i=0;i<shots.length;i++)shots[i].style.opacity=Math.max(0,Math.min(1,1-Math.abs(at-i)));
+var k=Math.min(shots.length-1,Math.floor(at)),g=Math.min(1,Math.max(0,(at-k-0.42)/0.16));
+for(var i=0;i<shots.length;i++)shots[i].style.opacity=i<=k?1:(i===k+1?g:0);
 }
 
 var tr=document.querySelector('[data-cf]'),cs=document.querySelector('[data-cfsec]');
