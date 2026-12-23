@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#F7F4EE">
 <meta property="og:title" content="PAMYA">
 <meta property="og:description" content="Agenda, notes, échéances et paiements dans une seule app simple.">
-<meta property="og:image" content="https://olrcstudio.com/img/logo.svg">
+<meta property="og:image" content="https://olrcstudio.com/dash.webp">
 <meta property="og:url" content="https://olrcstudio.com/">
-<link rel="icon" type="image/svg+xml" href="img/logo.svg">
-<link rel="apple-touch-icon" href="img/logo.svg">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@ html{scroll-behavior:smooth}
 
 <header style="max-width:1160px;margin:0 auto;padding:clamp(16px, 4vw, 24px) clamp(16px, 5vw, 32px);display:flex;flex-wrap:nowrap;gap:8px;align-items:center;justify-content:space-between">
 <a href="#top" style="display:flex;align-items:center;gap:clamp(8px, 2.5vw, 12px);text-decoration:none;flex:none">
-<img src="img/logo.svg" alt="" style="width:clamp(32px, 9vw, 40px);height:clamp(32px, 9vw, 40px)">
+<img src="logo.svg" alt="" style="width:clamp(32px, 9vw, 40px);height:clamp(32px, 9vw, 40px)">
 <span style="font-size:clamp(19px, 5vw, 22px);font-weight:700;color:#1F2A44;letter-spacing:0.06em">PAMYA</span>
 </a>
 <nav aria-label="Navigation principale" style="display:flex;flex-wrap:nowrap;gap:clamp(12px, 3.5vw, 24px);align-items:center">
@@ -54,12 +54,12 @@ html{scroll-behavior:smooth}
 <p style="margin:0;font-size:14px;color:#5A6478">7 jours d'essai gratuit · sans publicité</p>
 </div>
 
-<div style="flex:0 1 340px;display:flex;justify-content:center"><img src="img/dash.svg" width="900" height="1894" alt="Le tableau de bord de PAMYA : actions du moment, échéances bientôt, anniversaires et finances" style="width:min(100%, 330px);height:auto;display:block"></div>
+<div style="flex:0 1 340px;display:flex;justify-content:center"><img src="dash.webp" width="900" height="1894" alt="Le tableau de bord de PAMYA : actions du moment, échéances bientôt, anniversaires et finances" style="width:min(100%, 330px);height:auto;display:block"></div>
 </section>
 
 <section aria-label="Ta journée se remplit" data-scrollday="1" style="position:relative;height:320vh;background:#F7F4EE">
 <div style="position:sticky;top:0;height:100svh;overflow:hidden;max-width:1160px;margin:0 auto;padding:0 32px;box-sizing:border-box;display:flex;align-items:center;justify-content:center">
-<div id="dayframe" role="img" aria-label="La vue Jour de PAMYA, puis avec la bande de la semaine, puis en mode sombre" style="position:relative;flex:none;width:330px;height:694px;transform:scale(1);transform-origin:center center"><img src="img/day.svg" alt="" width="900" height="1894" class="shot" style="opacity:1"><img src="img/day-strip.svg" alt="" width="900" height="1894" class="shot" style="opacity:0"><img src="img/darkday.svg" alt="" width="900" height="1894" class="shot" style="opacity:0"></div>
+<div id="dayframe" role="img" aria-label="La vue Jour de PAMYA, puis avec la bande de la semaine, puis en mode sombre" style="position:relative;flex:none;width:330px;height:694px;transform:scale(1);transform-origin:center center"><img src="day.webp" alt="" width="900" height="1894" class="shot" style="opacity:1"><img src="day-strip.webp" alt="" width="900" height="1894" class="shot" style="opacity:0"><img src="darkday.webp" alt="" width="900" height="1894" class="shot" style="opacity:0"></div>
 </div>
 </section>
 
@@ -121,12 +121,12 @@ html{scroll-behavior:smooth}
 <div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
 <h2 style="margin:0;font-size:clamp(30px, 5vw, 40px);font-weight:700;letter-spacing:-0.02em">Un coup d'œil sur PAMYA</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 220px),1fr));gap:32px 28px">
-<figure style="margin:0;display:flex;flex-direction:column;gap:14px;align-items:center"><img src="img/ech.svg" alt="La page Échéances avec passeport, candidature, impôts et semi-marathon" width="900" height="1894" loading="lazy" style="width:100%;max-width:260px;height:auto;display:block"><figcaption style="font-size:17px;font-weight:600;text-align:center">Tes échéances, triées par date</figcaption></figure>
-<figure style="margin:0;display:flex;flex-direction:column;gap:14px;align-items:center"><img src="img/pay.svg" alt="La page Paiements de décembre avec loyer et abonnement" width="900" height="1894" loading="lazy" style="width:100%;max-width:260px;height:auto;display:block"><figcaption style="font-size:17px;font-weight:600;text-align:center">Tes paiements du mois</figcaption></figure>
-<figure style="margin:0;display:flex;flex-direction:column;gap:14px;align-items:center"><img src="img/notes.svg" alt="La page Notes avec une liste d’idées cadeaux" width="900" height="1894" loading="lazy" style="width:100%;max-width:260px;height:auto;display:block"><figcaption style="font-size:17px;font-weight:600;text-align:center">Tes idées, rangées par jour</figcaption></figure>
-<figure style="margin:0;display:flex;flex-direction:column;gap:14px;align-items:center"><img src="img/day-strip.svg" alt="La vue Jour avec la bande des jours de la semaine" width="900" height="1894" loading="lazy" style="width:100%;max-width:260px;height:auto;display:block"><figcaption style="font-size:17px;font-weight:600;text-align:center">La semaine sous le pouce</figcaption></figure>
-<figure style="margin:0;display:flex;flex-direction:column;gap:14px;align-items:center"><img src="img/darkdash.svg" alt="Le tableau de bord en mode sombre" width="900" height="1894" loading="lazy" style="width:100%;max-width:260px;height:auto;display:block"><figcaption style="font-size:17px;font-weight:600;text-align:center">Aussi en mode sombre</figcaption></figure>
-<figure style="margin:0;display:flex;flex-direction:column;gap:14px;align-items:center"><img src="img/app.svg" alt="Le choix du thème et du mode clair, sombre ou système" width="900" height="1894" loading="lazy" style="width:100%;max-width:260px;height:auto;display:block"><figcaption style="font-size:17px;font-weight:600;text-align:center">Choisis ton thème</figcaption></figure>
+<figure style="margin:0;display:flex;flex-direction:column;gap:14px;align-items:center"><img src="ech.webp" alt="La page Échéances avec passeport, candidature, impôts et semi-marathon" width="900" height="1894" loading="lazy" style="width:100%;max-width:260px;height:auto;display:block"><figcaption style="font-size:17px;font-weight:600;text-align:center">Tes échéances, triées par date</figcaption></figure>
+<figure style="margin:0;display:flex;flex-direction:column;gap:14px;align-items:center"><img src="pay.webp" alt="La page Paiements de décembre avec loyer et abonnement" width="900" height="1894" loading="lazy" style="width:100%;max-width:260px;height:auto;display:block"><figcaption style="font-size:17px;font-weight:600;text-align:center">Tes paiements du mois</figcaption></figure>
+<figure style="margin:0;display:flex;flex-direction:column;gap:14px;align-items:center"><img src="notes.webp" alt="La page Notes avec une liste d’idées cadeaux" width="900" height="1894" loading="lazy" style="width:100%;max-width:260px;height:auto;display:block"><figcaption style="font-size:17px;font-weight:600;text-align:center">Tes idées, rangées par jour</figcaption></figure>
+<figure style="margin:0;display:flex;flex-direction:column;gap:14px;align-items:center"><img src="day-strip.webp" alt="La vue Jour avec la bande des jours de la semaine" width="900" height="1894" loading="lazy" style="width:100%;max-width:260px;height:auto;display:block"><figcaption style="font-size:17px;font-weight:600;text-align:center">La semaine sous le pouce</figcaption></figure>
+<figure style="margin:0;display:flex;flex-direction:column;gap:14px;align-items:center"><img src="darkdash.webp" alt="Le tableau de bord en mode sombre" width="900" height="1894" loading="lazy" style="width:100%;max-width:260px;height:auto;display:block"><figcaption style="font-size:17px;font-weight:600;text-align:center">Aussi en mode sombre</figcaption></figure>
+<figure style="margin:0;display:flex;flex-direction:column;gap:14px;align-items:center"><img src="app.webp" alt="Le choix du thème et du mode clair, sombre ou système" width="900" height="1894" loading="lazy" style="width:100%;max-width:260px;height:auto;display:block"><figcaption style="font-size:17px;font-weight:600;text-align:center">Choisis ton thème</figcaption></figure>
 
 </div>
 </div>
