@@ -92,7 +92,7 @@ a{color:#1F2A44}a:hover{color:#8A6D2B}
 @media (prefers-reduced-motion: reduce){.fx-ph img+img{animation:none;opacity:1}}
 .shot{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-</style>
+.lg{position:relative;flex:none}.lg-b{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:17px;border:1.5px solid #E4DDD0;background:#fff;color:#1F2A44;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}.lg-b:focus-visible{outline:2px solid #7A5F22;outline-offset:2px}.lg-b svg{width:13px;height:13px;transition:transform .2s}.lg.open .lg-b svg{transform:rotate(180deg)}.lg-m{position:absolute;right:0;top:42px;width:196px;background:#fff;border:1px solid #E4DDD0;border-radius:14px;box-shadow:0 12px 28px rgba(31,42,68,.14);padding:6px;display:none;z-index:30}.lg.open .lg-m{display:block}.lg-m a{display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 12px;border-radius:9px;color:#1F2A44;text-decoration:none;font-size:15px}.lg-m a:hover{background:#F7F4EE}.lg-m a[aria-current]{font-weight:600;color:#7A5F22}.lg-m small{color:#5A6478;font-size:13px}.lg-ban{position:fixed;z-index:40;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:400px;background:#1F2A44;color:#F7F4EE;border-radius:18px;padding:14px;display:grid;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.lg-ban[hidden]{display:none}.lg-ban p{margin:0;font-size:15px;line-height:1.35}.lg-ban div{display:flex;gap:8px}.lg-ban a,.lg-ban button{flex:1;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:0 10px;border-radius:22px;border:1.5px solid #F7F4EE;background:transparent;color:#F7F4EE;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}.lg-ban a{background:#F7F4EE;color:#1F2A44}.lg-ban{font-family:Inter,system-ui,sans-serif}@media (max-width:640px){.lg-b{height:32px;padding:0 9px;gap:3px;font-size:13px}.lg-b svg{width:11px;height:11px}.hdr nav{gap:10px!important}.hdr header{padding-left:12px!important;padding-right:12px!important}}@media (max-width:640px){.hdr header>a>span{display:none}}@media (max-width:360px){.hdr nav{gap:7px!important}.hdr header{padding-left:10px!important;padding-right:10px!important}}</style>
 </head>
 <body>
 <div id="haut" style="min-height:100vh;background:#F7F4EE;color:#1F2A44;font-family:Inter,system-ui,sans-serif">
@@ -109,7 +109,7 @@ a{color:#1F2A44}a:hover{color:#8A6D2B}
 <a class="lnk" href="#fonctionnalites">Funzioni</a>
 <a class="lnk" href="#tarif">Prezzi</a>
 <a class="lnk lnk-c" href="#contact">Contatti</a>
-</nav>
+<div class="lg"><button type="button" class="lg-b" aria-haspopup="true" aria-expanded="false" aria-label="Lingua">IT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="lg-m"><a href="/" hreflang="fr" lang="fr" data-lg="fr">Français<small>FR</small></a><a href="/en/" hreflang="en" lang="en" data-lg="en">English<small>EN</small></a><a href="/de/" hreflang="de" lang="de" data-lg="de">Deutsch<small>DE</small></a><a href="/es/" hreflang="es" lang="es" data-lg="es">Español<small>ES</small></a><a href="/it/" hreflang="it" lang="it" data-lg="it" aria-current="true">Italiano<small>IT</small></a><a href="/pt/" hreflang="pt" lang="pt" data-lg="pt">Português<small>PT</small></a><a href="/ru/" hreflang="ru" lang="ru" data-lg="ru">Русский<small>RU</small></a><a href="/zh/" hreflang="zh" lang="zh" data-lg="zh">中文<small>ZH</small></a><a href="/ja/" hreflang="ja" lang="ja" data-lg="ja">日本語<small>JA</small></a></div></div></nav>
 </header>
 </div>
 
@@ -468,5 +468,14 @@ setTimeout(step,600);
 })();
 </script>
 
+<div class="lg-ban" id="lg-ban" hidden><p id="lg-t"></p><div><a id="lg-go" href="/"></a><button type="button" id="lg-stay"></button></div></div>
+<script>{const D={"cur": "it", "paths": {"fr": "/", "en": "/en/", "de": "/de/", "es": "/es/", "it": "/it/", "pt": "/pt/", "ru": "/ru/", "zh": "/zh/", "ja": "/ja/"}, "msg": {"fr": ["Ce site existe aussi en français.", "Voir en français"], "en": ["This site is also available in English.", "View in English"], "de": ["Diese Seite gibt es auch auf Deutsch.", "Auf Deutsch ansehen"], "es": ["Este sitio también está disponible en español.", "Ver en español"], "it": ["Questo sito è disponibile anche in italiano.", "Vedi in italiano"], "pt": ["Este site também está disponível em português.", "Ver em português"], "ru": ["Этот сайт доступен и на русском языке.", "Открыть на русском"], "zh": ["本网站也提供中文版本。", "查看中文版"], "ja": ["このサイトは日本語でもご覧いただけます。", "日本語で見る"]}, "stay": "Resta in italiano"};const K='pamya-lang';const get=()=>{try{return localStorage.getItem(K)}catch(e){return null}};const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
+const sel=document.querySelector('.lg'),b=sel.querySelector('.lg-b');const close=()=>{sel.classList.remove('open');b.setAttribute('aria-expanded','false')};
+b.addEventListener('click',e=>{e.stopPropagation();const o=!sel.classList.contains('open');sel.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))});
+document.addEventListener('click',e=>{if(!sel.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.querySelectorAll('.lg-m a,.lang-sw a').forEach(a=>a.addEventListener('click',()=>set(a.getAttribute('hreflang')||D.cur)));
+if(!get()){let want=null;for(const l of (navigator.languages||[navigator.language||''])){const c=String(l).toLowerCase().slice(0,2);if(D.paths[c]){want=c;break}}
+if(want&&want!==D.cur){const ban=document.getElementById('lg-ban'),go=document.getElementById('lg-go');document.getElementById('lg-t').textContent=D.msg[want][0];go.textContent=D.msg[want][1];go.href=D.paths[want];go.lang=want;document.getElementById('lg-t').lang=want;document.getElementById('lg-stay').textContent=D.stay;
+go.addEventListener('click',()=>set(want));document.getElementById('lg-stay').addEventListener('click',()=>{set(D.cur);ban.hidden=true});ban.hidden=false}}}</script>
 </body>
 </html>
