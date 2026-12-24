@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PAMYA — カレンダー、メモ、リマインダー、支払いをひとつのアプリに</title>
+<meta name="description" content="PAMYA は、カレンダー、メモ、リマインダー、支払いを iPhone と Android 向けのシンプルなアプリにまとめます。入力するだけで、自動で整理。7日間無料でお試しいただけます。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://olrcstudio.com/ja/">
+<link rel="alternate" hreflang="fr" href="https://olrcstudio.com/">
+<link rel="alternate" hreflang="en" href="https://olrcstudio.com/en/">
+<link rel="alternate" hreflang="de" href="https://olrcstudio.com/de/">
+<link rel="alternate" hreflang="es" href="https://olrcstudio.com/es/">
+<link rel="alternate" hreflang="it" href="https://olrcstudio.com/it/">
+<link rel="alternate" hreflang="pt" href="https://olrcstudio.com/pt/">
+<link rel="alternate" hreflang="ru" href="https://olrcstudio.com/ru/">
+<link rel="alternate" hreflang="zh" href="https://olrcstudio.com/zh/">
+<link rel="alternate" hreflang="ja" href="https://olrcstudio.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://olrcstudio.com/">
+<meta name="theme-color" content="#F7F4EE">
+<meta name="application-name" content="PAMYA">
+<meta name="author" content="OLRC Studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PAMYA">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="PAMYA — カレンダー、メモ、リマインダー、支払いをひとつのアプリに">
+<meta property="og:description" content="PAMYA は、カレンダー、メモ、リマインダー、支払いを iPhone と Android 向けのシンプルなアプリにまとめます。入力するだけで、自動で整理。7日間無料でお試しいただけます。">
+<meta property="og:url" content="https://olrcstudio.com/ja/">
+<meta property="og:image" content="https://olrcstudio.com/og-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PAMYA：カレンダー、メモ、リマインダー、支払いをひとつのアプリに">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PAMYA — カレンダー、メモ、リマインダー、支払いをひとつのアプリに">
+<meta name="twitter:description" content="PAMYA は、カレンダー、メモ、リマインダー、支払いを iPhone と Android 向けのシンプルなアプリにまとめます。入力するだけで、自動で整理。7日間無料でお試しいただけます。">
+<meta name="twitter:image" content="https://olrcstudio.com/og-ja.png">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://olrcstudio.com/#org", "name": "OLRC Studio", "url": "https://olrcstudio.com/", "logo": "https://olrcstudio.com/apple-touch-icon.png", "email": "info@olrcstudio.com"}, {"@type": "WebSite", "@id": "https://olrcstudio.com/#site", "name": "PAMYA", "url": "https://olrcstudio.com/", "inLanguage": "ja", "publisher": {"@id": "https://olrcstudio.com/#org"}, "alternateName": ["Pamya", "PAMYA app", "Application PAMYA"]}, {"@type": "SoftwareApplication", "name": "PAMYA", "description": "PAMYA は、カレンダー、メモ、リマインダー、支払いを iPhone と Android 向けのシンプルなアプリにまとめます。入力するだけで、自動で整理。7日間無料でお試しいただけます。", "url": "https://olrcstudio.com/ja/", "image": "https://olrcstudio.com/og.png", "applicationCategory": "BusinessApplication", "operatingSystem": "iOS, Android", "inLanguage": "ja", "publisher": {"@id": "https://olrcstudio.com/#org"}, "offers": [{"@type": "Offer", "name": "Abonnement mensuel", "price": "5", "priceCurrency": "CHF"}, {"@type": "Offer", "name": "Abonnement annuel", "price": "50", "priceCurrency": "CHF"}], "alternateName": ["Pamya", "PAMYA app"]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F7F4EE}
+a{color:#1F2A44}a:hover{color:#8A6D2B}
+.lnk{text-decoration:none;font-size:clamp(14px, 3.6vw, 15px);color:#1F2A44;white-space:nowrap}
+@media (max-width: 460px){.lnk-c{display:none}}
+.card{background:#FFFFFF;border:1px solid #E6DFD2;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .25s ease, box-shadow .25s ease}
+@media (hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,42,68,.08)}}
+.cf{position:relative;--w:min(86vw, 560px, calc((100svh - 156px) / 2.105));margin:0 calc(-1 * max(16px, 2vw))}
+.cf-track{display:flex;overflow:hidden;padding:8px calc(50% - var(--w) / 2) 0;scrollbar-width:none;outline:none}
+.cf-track::-webkit-scrollbar{display:none}
+.cf-item{flex:0 0 var(--w);cursor:pointer}
+.cf-in{transform-origin:50% 40%;will-change:transform,filter}
+.cf::before,.cf::after{content:"";position:absolute;top:0;bottom:0;width:18%;z-index:2;pointer-events:none}
+.cf::before{left:0;background:linear-gradient(90deg,#F7F4EE 0%,rgba(247,244,238,0) 100%)}
+.cf::after{right:0;background:linear-gradient(270deg,#F7F4EE 0%,rgba(247,244,238,0) 100%)}
+.cf-btn{position:absolute;top:42%;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid #E6DFD2;background:#FFFFFF;color:#1F2A44;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 22px rgba(31,42,68,.12);transition:transform .2s ease}
+.cf-btn:hover{transform:scale(1.08)}
+.cf-prev{left:max(16px, 6%)}.cf-next{right:max(16px, 6%)}
+@media (max-width:640px){.cf-btn{display:none}}
+.prog{position:fixed;top:0;left:0;right:0;height:3px;background:#C6A75E;transform-origin:0 50%;transform:scaleX(0);z-index:30;pointer-events:none}
+.hdr{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn{position:relative;overflow:hidden;transition:transform .2s ease, box-shadow .2s ease}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%)}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,42,68,.16)}.btn:hover::after{transform:translateX(120%);transition:transform .7s ease}}
+.fic{transition:transform .35s cubic-bezier(.3,1.6,.5,1), background .25s ease}
+@media (hover:hover){.card:hover .fic{transform:rotate(-8deg) scale(1.12);background:#C6A75E;color:#FFFFFF}}
+.gold{position:relative}
+.gold::before{content:"";position:absolute;inset:-2px;border-radius:24px;padding:2px;background:conic-gradient(from var(--a,0deg),#C6A75E,#F1E8D4,#C6A75E,#F1E8D4,#C6A75E);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spinA{to{--a:360deg}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes grow{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: no-preference){
+.ld{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.ld1{animation-delay:.05s}.ld2{animation-delay:.18s}.ld3{animation-delay:.32s}.ld4{animation-delay:.46s}.ld5{animation-delay:.6s}
+.gold::before{animation:spinA 6s linear infinite}
+@supports (animation-timeline: scroll()){.prog{animation:grow linear both;animation-timeline:scroll(root)}}
+}
+@media (prefers-reduced-motion: no-preference){html.js-rv .rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}html.js-rv .rv[data-in]{opacity:1;transform:none}}
+.caret{display:inline-block;width:2px;height:1.1em;background:#1F2A44;vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.caret{animation:none}.card{transition:none}}
+.fx{height:340px;background:#F1E8D4;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.fx-ph{position:relative;width:155px;aspect-ratio:560/1180;filter:drop-shadow(0 12px 22px rgba(31,42,68,.18))}
+.fx-ph img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
+.fx-ph img+img{opacity:0;animation:fxB 7s ease-in-out infinite}
+@keyframes fxB{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.fx-ph img+img{animation:none;opacity:1}}
+.shot{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="haut" style="min-height:100vh;background:#F7F4EE;color:#1F2A44;font-family:Inter,system-ui,sans-serif">
+
+<div class="prog" aria-hidden="true"></div>
+<div class="hdr">
+<header style="max-width:1160px;margin:0 auto;padding:clamp(16px, 4vw, 24px) clamp(16px, 5vw, 32px);display:flex;flex-wrap:nowrap;gap:8px;align-items:center;justify-content:space-between">
+<a href="#haut" style="display:flex;align-items:center;gap:clamp(8px, 2.5vw, 12px);text-decoration:none;flex:none">
+<img src="/logo.svg" alt="" style="width:clamp(32px, 9vw, 40px);height:clamp(32px, 9vw, 40px)">
+<span style="font-size:clamp(19px, 5vw, 22px);font-weight:700;color:#1F2A44;letter-spacing:0.06em">PAMYA</span>
+</a>
+<nav aria-label="メインナビゲーション" style="display:flex;flex-wrap:nowrap;gap:clamp(12px, 3.5vw, 24px);align-items:center">
+<a class="lnk" href="#pages">ページ</a>
+<a class="lnk" href="#fonctionnalites">機能</a>
+<a class="lnk" href="#tarif">料金</a>
+<a class="lnk lnk-c" href="#contact">お問い合わせ</a>
+</nav>
+</header>
+</div>
+
+<section id="top" style="overflow-x:clip;max-width:1160px;margin:0 auto;padding:clamp(8px, 2.5vw, 32px) 32px 80px;display:flex;flex-wrap:wrap;gap:56px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 min(100%, 480px);min-width:0;display:flex;flex-direction:column;gap:24px">
+<p class="ld ld1" style="margin:0;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#7A5F22">PAMYA · カレンダー · メモ · リマインダー · 支払い</p>
+<h1 class="ld ld2" style="margin:0;font-size:clamp(38px, 7vw, 58px);line-height:1.06;font-weight:700;letter-spacing:-0.02em;color:#1F2A44">考えは明快に。<br>行動は意図をもって。</h1>
+<p class="ld ld3" style="margin:0;font-size:19px;line-height:1.55;color:#3A4560;max-width:520px">PAMYA は、カレンダー、メモ、リマインダー、支払いをひとつのシンプルなアプリにまとめます。入力するだけで、自動で整理。</p>
+<div class="ld ld4" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+<a class="btn" href="#tarif" style="display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:26px;background:#1F2A44;color:#F7F4EE;text-decoration:none;font-weight:600;font-size:16px">App Store で近日公開</a>
+<a class="btn" href="#tarif" style="display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:26px;border:1.5px solid #1F2A44;color:#1F2A44;text-decoration:none;font-weight:600;font-size:16px">Google Play で近日公開</a>
+</div>
+<p class="ld ld5" style="margin:0;font-size:14px;color:#5A6478;text-align:center">7日間無料 · 広告なし</p>
+</div>
+</section>
+
+<section aria-label="入力バー" style="padding:16px 32px 88px">
+<div class="rv" style="max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 min(100%, 420px);min-width:0;display:flex;flex-direction:column;gap:16px">
+<p style="margin:0;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#7A5F22">入力バー</p>
+<h2 style="margin:0;font-size:clamp(30px, 5vw, 40px);font-weight:700;letter-spacing:-0.02em">入力するだけで、自動で整理。</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3A4560;max-width:480px">日付、時刻、所要時間、金額：PAMYA が文章を理解して、ぴったりのカードをぴったりの場所に作ります。</p>
+</div>
+<div aria-hidden="true" style="flex:1 1 min(100%, 420px);max-width:460px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="background:#FFFFFF;border:1px solid #E6DFD2;border-radius:30px;min-height:60px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(31,42,68,.06)">
+<span style="flex:1;min-width:0;font-size:16px;color:#1F2A44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span id="dmTyped"></span><span class="caret"></span></span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z M19 10v2a7 7 0 0 1-14 0v-2 M12 19v3"/></svg>
+<span style="flex:none;width:44px;height:44px;border-radius:50%;background:#C6A75E;display:flex;align-items:center;justify-content:center;transform:scale(1)" id="dmSend" data-x=";transition:transform .2s ease"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l7-7 7 7 M12 19V5"/></svg></span>
+</div>
+<div style="min-height:92px">
+<div style="background:#FFFFFF;border:1px solid #E6DFD2;border-radius:22px;padding:16px 18px;display:flex;align-items:center;gap:14px;opacity:0;transform:translateY(14px)" id="dmCard" data-x=";transition:opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1)">
+<span id="dmIc" style="flex:none;width:44px;height:44px;border-radius:50%;background:#E3EEFB;color:#2F6FD6;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4 M16 2v4 M3 10h18 M8 14h.01 M12 14h.01 M16 14h.01 M8 18h.01 M12 18h.01 M16 18h.01 M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span id="dmTitle" style="font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">レアとカフェ</span><span id="dmSub" style="font-size:15px;color:#5A6478">木曜日 · 10:00 · 45分</span></span>
+<span id="dmTag" style="flex:none;font-size:14px;font-weight:600;color:#2F6FD6;background:#E3EEFB;border-radius:14px;padding:6px 12px">予定</span>
+</div>
+</div>
+<p style="margin:0;font-size:14px;color:#5A6478">整理先： <strong id="dmPage" style="color:#1F2A44;font-weight:600">カレンダー</strong></p>
+</div>
+</div>
+</section>
+
+<section id="pages" style="background:#FBF9F4;padding:88px 32px">
+<div class="rv" style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#7A5F22">ページ</p>
+<h2 style="margin:0;font-size:clamp(30px, 5vw, 40px);font-weight:700;letter-spacing:-0.02em;max-width:640px">5つのページに、入力バーはひとつ。</h2>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px">
+<div class="card rv" style="padding:0;overflow:hidden;gap:0;flex:0 1 calc((100% - 40px) / 3);min-width:min(100%, 300px);box-sizing:border-box">
+<div aria-hidden="true" style="height:250px;overflow:hidden;background:#F1E8D4;display:flex;justify-content:center;padding-top:24px;box-sizing:border-box"><img src="/ja/p-dash.webp" alt="PAMYA アプリのダッシュボードページ" loading="lazy" style="width:58%;max-width:210px;height:auto;align-self:flex-start;filter:drop-shadow(0 12px 22px rgba(31,42,68,.18))"></div>
+<div style="padding:22px 26px 26px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:14px">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#F1E8D4;color:#1F2A44;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M15 4h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M15 14h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z"/></svg></span>
+<h3 style="margin:0;min-width:0;font-size:19px;font-weight:700">ダッシュボード</h3>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#3A4560">カードをカテゴリごとにまとめて、どのプロジェクトもひと目でわかります。</p>
+</div>
+</div>
+
+<div class="card rv" style="padding:0;overflow:hidden;gap:0;flex:0 1 calc((100% - 40px) / 3);min-width:min(100%, 300px);box-sizing:border-box">
+<div aria-hidden="true" style="height:250px;overflow:hidden;background:#F1E8D4;display:flex;justify-content:center;padding-top:24px;box-sizing:border-box"><img src="/ja/p-notes.webp" alt="PAMYA アプリのメモページ" loading="lazy" style="width:58%;max-width:210px;height:auto;align-self:flex-start;filter:drop-shadow(0 12px 22px rgba(31,42,68,.18))"></div>
+<div style="padding:22px 26px 26px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:14px">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#F1E8D4;color:#1F2A44;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v9h-5v5H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h10l6-6V5c0-1.1-.9-2-2-2zm-7 11H7v-2h5v2zm5-4H7V8h10v2z"/></svg></span>
+<h3 style="margin:0;min-width:0;font-size:19px;font-weight:700">メモ</h3>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#3A4560">日付順に並び、タイトル、チェックリスト、色を設定でき、予定にリンクすることもできます。</p>
+</div>
+</div>
+
+<div class="card rv" style="padding:0;overflow:hidden;gap:0;flex:0 1 calc((100% - 40px) / 3);min-width:min(100%, 300px);box-sizing:border-box">
+<div aria-hidden="true" style="height:250px;overflow:hidden;background:#F1E8D4;display:flex;justify-content:center;padding-top:24px;box-sizing:border-box"><img src="/ja/p-cal.webp" alt="PAMYA アプリのカレンダーページ" loading="lazy" style="width:58%;max-width:210px;height:auto;align-self:flex-start;filter:drop-shadow(0 12px 22px rgba(31,42,68,.18))"></div>
+<div style="padding:22px 26px 26px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:14px">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#F1E8D4;color:#1F2A44;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4 M16 2v4 M3 10h18 M8 14h.01 M12 14h.01 M16 14h.01 M8 18h.01 M12 18h.01 M16 18h.01 M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+<h3 style="margin:0;min-width:0;font-size:19px;font-weight:700">カレンダー</h3>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#3A4560">スマートフォンのカレンダーと同じ月表示と日表示。テンプレートなら、ひと言でカードを正しい時間に配置します。</p>
+</div>
+</div>
+
+<div class="card rv" style="padding:0;overflow:hidden;gap:0;flex:0 1 calc((100% - 40px) / 3);min-width:min(100%, 300px);box-sizing:border-box">
+<div aria-hidden="true" style="height:250px;overflow:hidden;background:#F1E8D4;display:flex;justify-content:center;padding-top:24px;box-sizing:border-box"><img src="/ja/p-ech.webp" alt="PAMYA アプリのリマインダーページ" loading="lazy" style="width:58%;max-width:210px;height:auto;align-self:flex-start;filter:drop-shadow(0 12px 22px rgba(31,42,68,.18))"></div>
+<div style="padding:22px 26px 26px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:14px">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#F1E8D4;color:#1F2A44;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg></span>
+<h3 style="margin:0;min-width:0;font-size:19px;font-weight:700">リマインダー</h3>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#3A4560">期限のあるものすべてに加えて、大切な人の誕生日のためのページも。</p>
+</div>
+</div>
+
+<div class="card rv" style="padding:0;overflow:hidden;gap:0;flex:0 1 calc((100% - 40px) / 3);min-width:min(100%, 300px);box-sizing:border-box">
+<div aria-hidden="true" style="height:250px;overflow:hidden;background:#F1E8D4;display:flex;justify-content:center;padding-top:24px;box-sizing:border-box"><img src="/ja/p-pay.webp" alt="PAMYA アプリの支払いページ" loading="lazy" style="width:58%;max-width:210px;height:auto;align-self:flex-start;filter:drop-shadow(0 12px 22px rgba(31,42,68,.18))"></div>
+<div style="padding:22px 26px 26px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:14px">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#F1E8D4;color:#1F2A44;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14V6c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-2 0H3V6h14v8zm-7-7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm13 0v11c0 1.1-.9 2-2 2H4v-2h17V7h2z"/></svg></span>
+<h3 style="margin:0;min-width:0;font-size:19px;font-weight:700">支払い</h3>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#3A4560">支出と収入を、1回きりでも定期でも。月末にはお知らせも届きます。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="fonctionnalites" style="padding:88px 32px">
+<div class="rv" style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#7A5F22">機能</p>
+<h2 style="margin:0;font-size:clamp(30px, 5vw, 40px);font-weight:700;letter-spacing:-0.02em;max-width:640px">どこへでも一緒に。</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px">
+<div class="card rv" style="padding:0;overflow:hidden;gap:0">
+<div class="fx"><div class="fx-ph" role="img" aria-label="PAMYA のフォーカスタイマー、準備完了から開始まで"><img src="/ja/f-focus1.webp" alt="" loading="lazy"><img src="/ja/f-focus2.webp" alt="" loading="lazy"></div></div>
+<div style="padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:14px">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#F1E8D4;color:#1F2A44;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4 M12 14l3-3 M20 14a8 8 0 1 1-16 0a8 8 0 1 1 16 0"/></svg></span>
+<h3 style="margin:0;min-width:0;font-size:19px;font-weight:700">Focus</h3>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#3A4560">集中を助けるタイマー。アプリを閉じていても、終了時に通知でお知らせします。</p>
+</div>
+</div>
+<div class="card rv" style="padding:0;overflow:hidden;gap:0">
+<div class="fx"><div class="fx-ph" role="img" aria-label="ホーム画面の PAMYA ウィジェット、タスクにチェックを入れるところ"><img src="/ja/f-widget-a.webp" alt="" loading="lazy"><img src="/ja/f-widget-b.webp" alt="" loading="lazy"></div></div>
+<div style="padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:14px">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#F1E8D4;color:#1F2A44;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 3h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 13h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z M4 13h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/></svg></span>
+<h3 style="margin:0;min-width:0;font-size:19px;font-weight:700">ウィジェットとカレンダー</h3>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#3A4560">ホーム画面で1日を確認。Google カレンダーや Apple のカレンダーと同期します。</p>
+</div>
+</div>
+<div class="card rv" style="padding:0;overflow:hidden;gap:0">
+<div class="fx"><div class="fx-ph" role="img" aria-label="候補付きの場所入力と、「出発」ボタンのあるカード"><img src="/ja/f-lieu2.webp" alt="" loading="lazy"><img src="/ja/f-lieu3.webp" alt="" loading="lazy"></div></div>
+<div style="padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:14px">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#F1E8D4;color:#1F2A44;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z M15 10a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg></span>
+<h3 style="margin:0;min-width:0;font-size:19px;font-weight:700">場所</h3>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#3A4560">カードに場所を追加：入力中に住所が補完され、「出発」でルート案内が始まります。</p>
+</div>
+</div>
+<div class="card rv" style="padding:0;overflow:hidden;gap:0">
+<div class="fx"><div class="fx-ph" role="img" aria-label="「家族」グループの選択と、共有されたカード"><img src="/ja/f-share1.webp" alt="" loading="lazy"><img src="/ja/f-share2.webp" alt="" loading="lazy"></div></div>
+<div style="padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:14px">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#F1E8D4;color:#1F2A44;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+<h3 style="margin:0;min-width:0;font-size:19px;font-weight:700">共有リスト</h3>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#3A4560">大切な人とリストを共有：全員が同じカードを、いつも最新の状態で見られます。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="アプリのプレビュー" data-cfsec style="position:relative;height:300vh">
+<div style="position:sticky;top:0;min-height:100svh;box-sizing:border-box;padding:72px 32px 24px;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden">
+<div style="max-width:1160px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:6px">
+<h2 style="margin:0;font-size:clamp(22px, 3.2vw, 28px);font-weight:700;letter-spacing:-0.02em">PAMYA をのぞいてみる</h2>
+<div class="cf">
+<div class="cf-track" data-cf tabindex="0" aria-label="アプリのスクリーンショット、横にスクロール">
+<figure class="cf-item" data-cf-item style="margin:0"><div class="cf-in"><img loading="eager" decoding="async" src="/ja/dash.webp" alt="PAMYA のダッシュボード：今の行動、もうすぐ期限、誕生日、お金" style="width:100%;height:auto;display:block"></div></figure><figure class="cf-item" data-cf-item style="margin:0"><div class="cf-in"><img loading="eager" decoding="async" src="/ja/notes.webp" alt="プレゼントのアイデアのリストがあるメモページ" style="width:100%;height:auto;display:block"></div></figure><figure class="cf-item" data-cf-item style="margin:0"><div class="cf-in"><img loading="eager" decoding="async" src="/ja/day-strip.webp" alt="曜日バー付きの日表示" style="width:100%;height:auto;display:block"></div></figure><figure class="cf-item" data-cf-item style="margin:0"><div class="cf-in"><img loading="eager" decoding="async" src="/ja/ech.webp" alt="パスポート、応募、税金、ハーフマラソンが並ぶリマインダーページ" style="width:100%;height:auto;display:block"></div></figure><figure class="cf-item" data-cf-item style="margin:0"><div class="cf-in"><img loading="eager" decoding="async" src="/ja/pay.webp" alt="家賃とサブスクリプションがある12月の支払いページ" style="width:100%;height:auto;display:block"></div></figure><figure class="cf-item" data-cf-item style="margin:0"><div class="cf-in"><img loading="eager" decoding="async" src="/ja/app.webp" alt="テーマとライト、ダーク、システムモードの選択" style="width:100%;height:auto;display:block"></div></figure>
+</div>
+<button type="button" class="cf-btn cf-prev" data-cf-prev aria-label="前のスクリーンショット"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button type="button" class="cf-btn cf-next" data-cf-next aria-label="次のスクリーンショット"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background:#0F141C;color:#F7F4EE;padding:88px 32px">
+<div class="rv" style="max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1 1 min(100%, 360px);min-width:0;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:clamp(30px, 5vw, 40px);font-weight:700;letter-spacing:-0.02em;color:#F7F4EE">あなたのデータは、あなたのもの。</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#C9CED8">PAMYA はサブスクリプションで成り立っています。あなたのデータではありません。</p>
+</div>
+<ul style="flex:1 1 min(100%, 420px);min-width:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:18px;font-size:17px;line-height:1.5">
+<li class="rv" style="display:flex;gap:14px"><span aria-hidden="true" style="color:#C6A75E;font-weight:600">—</span><span style="min-width:0;flex:1">広告は一切なし。</span></li>
+<li class="rv" style="display:flex;gap:14px"><span aria-hidden="true" style="color:#C6A75E;font-weight:600">—</span><span style="min-width:0;flex:1">あなたのデータが販売されたり、広告に使われたりすることはありません。</span></li>
+<li class="rv" style="display:flex;gap:14px"><span aria-hidden="true" style="color:#C6A75E;font-weight:600">—</span><span style="min-width:0;flex:1">プロフィールからデータをダウンロードできます。</span></li>
+<li class="rv" style="display:flex;gap:14px"><span aria-hidden="true" style="color:#C6A75E;font-weight:600">—</span><span style="min-width:0;flex:1">アカウントを削除すると、すべてが完全に削除されます。</span></li>
+</ul>
+</div>
+</section>
+
+<section aria-label="これから" style="padding:80px 32px 0">
+<div class="rv" style="max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;justify-content:space-between">
+<div style="flex:1 1 min(100%, 380px);min-width:0;display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#7A5F22">これから</p>
+<h2 style="margin:0;font-size:clamp(28px, 4.5vw, 36px);font-weight:700;letter-spacing:-0.02em">あなたと一緒に成長するアプリ。</h2>
+</div>
+<ul style="flex:1 1 min(100%, 520px);min-width:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.5;color:#3A4560">
+<li style="display:flex;gap:12px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#7A5F22;flex:none"><path d="M5 8l6 6 M4 14l6-6 2-3 M2 5h12 M7 2h1 M22 22l-5-10-5 10 M14 18h6"/></svg><span style="min-width:0;flex:1">誰もが自分の言語で予定を管理できるよう、対応言語を拡大。</span></li>
+<li style="display:flex;gap:12px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#7A5F22;flex:none"><path d="M5 4h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M3 18h12 M18 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/></svg><span style="min-width:0;flex:1">スマートフォンとリアルタイムで連携する、パソコン版と iPad 版。</span></li>
+<li style="display:flex;gap:12px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#7A5F22;flex:none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75"/></svg><span style="min-width:0;flex:1">ふたりで、家族で、チームで使える共有機能をさらに充実。</span></li>
+</ul>
+</div>
+</section>
+
+<section id="tarif" style="padding:88px 32px">
+<div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:clamp(30px, 5vw, 40px);font-weight:700;letter-spacing:-0.02em">シンプルな料金</h2>
+<p style="margin:0;font-size:17px;color:#3A4560">PAMYA を7日間無料でお試しいただき、その後プランをお選びください。</p>
+</div>
+<div class="rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;max-width:760px;width:100%;margin:0 auto">
+<div class="card gold" style="border:2px solid transparent"><p style="margin:0;font-size:15px;font-weight:600;color:#7A5F22">月額</p><p style="margin:0;font-size:44px;font-weight:700;letter-spacing:-0.02em">5 CHF<span style="font-size:16px;font-weight:500;color:#5A6478;letter-spacing:0"> / 月</span></p><p style="margin:0;font-size:15px;color:#3A4560">契約期間の縛りなし、いつでも解約できます。</p></div>
+<div class="card"><p style="margin:0;font-size:15px;font-weight:600;color:#7A5F22">年額</p><p style="margin:0;font-size:44px;font-weight:700;letter-spacing:-0.02em">50 CHF<span style="font-size:16px;font-weight:500;color:#5A6478;letter-spacing:0"> / 年</span></p><p style="margin:0;font-size:15px;color:#3A4560">月額プランと比べて2か月分お得。</p></div>
+</div>
+<p style="margin:0;font-size:14px;color:#5A6478;max-width:640px">お試し期間後に登録しなかった場合も、データは30日間閲覧できます。自動で削除されることはありません。</p>
+</div>
+</section>
+
+<section id="contact" style="background:#FBF9F4;padding:72px 32px">
+<div class="rv" style="max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:clamp(28px, 4.5vw, 36px);font-weight:700;letter-spacing:-0.02em">ご質問はありますか？</h2>
+<p style="margin:0;font-size:17px;color:#3A4560">メールをいただければ、担当者が直接お返事します。</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:17px">
+<p style="margin:0">ヘルプとお問い合わせ： <a href="mailto:info@olrcstudio.com">info@olrcstudio.com</a></p>
+<p style="margin:0">ベータ版へのフィードバック： <a href="mailto:beta-feedback@olrcstudio.com">beta-feedback@olrcstudio.com</a></p>
+</div>
+</div>
+</section>
+
+<footer style="max-width:1160px;margin:0 auto;padding:32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#5A6478">
+<p style="margin:0">© 2026 OLRC Studio · PAMYA</p><nav class="lang-sw" aria-label="Language" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:14px"><a href="/" hreflang="fr" lang="fr" style="color:#5A6478;text-decoration:none">Français</a><a href="/en/" hreflang="en" lang="en" style="color:#5A6478;text-decoration:none">English</a><a href="/de/" hreflang="de" lang="de" style="color:#5A6478;text-decoration:none">Deutsch</a><a href="/es/" hreflang="es" lang="es" style="color:#5A6478;text-decoration:none">Español</a><a href="/it/" hreflang="it" lang="it" style="color:#5A6478;text-decoration:none">Italiano</a><a href="/pt/" hreflang="pt" lang="pt" style="color:#5A6478;text-decoration:none">Português</a><a href="/ru/" hreflang="ru" lang="ru" style="color:#5A6478;text-decoration:none">Русский</a><a href="/zh/" hreflang="zh" lang="zh" style="color:#5A6478;text-decoration:none">中文</a><span aria-current="true" style="font-weight:600;color:#1F2A44">日本語</span></nav>
+<a href="/conditions.html" style="color:#5A6478">利用規約とプライバシー</a>
+</footer>
+</div>
+<script>
+(function(){
+var rm=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+function reduce(){return !!(rm&&rm.matches);}
+
+var tr=document.querySelector('[data-cf]'),cs=document.querySelector('[data-cfsec]');
+function items(){return tr?Array.prototype.slice.call(tr.querySelectorAll('[data-cf-item]')):[];}
+function look(){
+var mid=tr.scrollLeft+tr.clientWidth/2;
+items().forEach(function(it){
+var c=it.offsetLeft+it.offsetWidth/2;
+var d=Math.min(2,Math.abs(c-mid)/it.offsetWidth);
+var inn=it.firstElementChild;
+inn.style.transform='scale('+(1-d*0.16)+')';
+inn.style.filter=d<0.05?'none':'blur('+(d*3.5).toFixed(2)+'px)';
+inn.style.opacity=String(1-d*0.32);
+});
+}
+function range(){var r=cs.getBoundingClientRect(),vh=window.innerHeight||800;return{r:r,span:r.height-vh,vh:vh};}
+function cf(){
+if(!tr||!cs)return;
+var vh=window.innerHeight||800,tall=vh>1500;
+var st=cs.firstElementChild;
+cs.style.height=tall?'auto':'400vh';st.style.minHeight=tall?'0':'100svh';var hd=document.querySelector('.hdr');st.style.padding=tall?'88px 32px':((hd?hd.offsetHeight:72)+2)+'px 32px 8px';
+var its=items(),n=its.length;if(n<2){look();return;}
+var g=range(),pos=0;
+snaps(tall?0:n,g.span);
+if(g.span>10&&!tall){
+var p=Math.min(1,Math.max(0,-g.r.top/g.span));
+var x=p*(n-1),k=Math.min(n-2,Math.floor(x));
+var f=Math.min(1,Math.max(0,(x-k-0.35)/0.3));
+pos=k+f*f*(3-2*f);
+}
+cfT=pos;if(cfC===null)cfC=pos;
+if(!cfR)cfR=requestAnimationFrame(cfAnim);
+}
+var cfT=0,cfC=null,cfR=0,snapKey='';
+function snaps(n,span){
+var key=n+':'+Math.round(span);if(key===snapKey)return;snapKey=key;
+cs.querySelectorAll('[data-snap]').forEach(function(m){m.remove();});
+document.documentElement.style.scrollSnapType=n>1&&!reduce()?'y proximity':'';
+for(var i=0;n>1&&i<n;i++){var m=document.createElement('div');m.setAttribute('data-snap','');m.setAttribute('aria-hidden','true');m.style.cssText='position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;top:'+Math.round(span*i/(n-1))+'px';cs.appendChild(m);}
+}
+function cfPlace(){
+var its=items(),n=its.length;if(n<2)return;
+var a=its[0],b=its[n-1];
+var c0=a.offsetLeft+a.offsetWidth/2,c1=b.offsetLeft+b.offsetWidth/2;
+tr.scrollLeft=c0+(c1-c0)*cfC/(n-1)-tr.clientWidth/2;
+look();
+}
+function cfAnim(){
+cfR=0;
+var d=cfT-cfC;
+cfC=Math.abs(d)<0.002||reduce()?cfT:cfC+d*0.22;
+cfPlace();
+if(cfC!==cfT)cfR=requestAnimationFrame(cfAnim);
+}
+function go(i){
+var n=items().length;if(n<2)return;
+var k=Math.min(n-1,Math.max(0,i)),g=range();if(g.span<=10)return;
+window.scrollTo({top:window.scrollY+g.r.top+g.span*k/(n-1),behavior:'smooth'});
+}
+function cur(){var mid=tr.scrollLeft+tr.clientWidth/2,best=0,bd=1e9;items().forEach(function(it,i){var dd=Math.abs(it.offsetLeft+it.offsetWidth/2-mid);if(dd<bd){bd=dd;best=i;}});return best;}
+if(tr){
+tr.addEventListener('click',function(e){var it=e.target.closest('[data-cf-item]');if(it)go(items().indexOf(it));});
+var pv=document.querySelector('[data-cf-prev]'),nx=document.querySelector('[data-cf-next]');
+if(pv)pv.addEventListener('click',function(){go(cur()-1);});
+if(nx)nx.addEventListener('click',function(){go(cur()+1);});
+}
+
+function all(){cf();}
+window.addEventListener('scroll',all,{passive:true});
+window.addEventListener('resize',all);
+window.addEventListener('load',all);
+if(rm&&rm.addEventListener)rm.addEventListener('change',all);
+all();
+
+if('IntersectionObserver' in window){
+document.documentElement.classList.add('js-rv');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.setAttribute('data-in','');io.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px',threshold:0.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+}
+
+var ex=[
+{t:'木曜10時 レアとカフェ 45分',title:'レアとカフェ',sub:'木曜日 · 10:00 · 45分',tag:'予定',page:'カレンダー',col:'#2F6FD6',bg:'#E3EEFB',d:'M8 2v4 M16 2v4 M3 10h18 M8 14h.01 M12 14h.01 M16 14h.01 M8 18h.01 M12 18h.01 M16 18h.01 M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',f:'none',s:'currentColor'},
+{t:'31日に家賃 1450 CHF',title:'家賃',sub:'12月31日(木)',tag:'CHF 1450.00',page:'支払い',col:'#7A5F22',bg:'#F1E8D4',d:'M19 14V6c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-2 0H3V6h14v8zm-7-7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm13 0v11c0 1.1-.9 2-2 2H4v-2h17V7h2z',f:'currentColor',s:'none'},
+{t:'30日までにパスポート更新',title:'パスポート更新',sub:'12月30日(水)',tag:'J-7',page:'リマインダー',col:'#7A5F22',bg:'#F1E8D4',d:'M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z',f:'currentColor',s:'none'},
+{t:'メモ：プレゼントのアイデア、マルクに本',title:'プレゼントのアイデア',sub:'マルクに本',tag:'メモ',page:'メモ',col:'#1F2A44',bg:'#ECEAE4',d:'M19 5v9h-5v5H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h10l6-6V5c0-1.1-.9-2-2-2zm-7 11H7v-2h5v2zm5-4H7V8h10v2z',f:'currentColor',s:'none'}
+];
+var el=function(id){return document.getElementById(id);};
+var typed=el('dmTyped'),send=el('dmSend'),card=el('dmCard');
+if(!typed||!send||!card)return;
+var di=0,dn=0;
+function show(v){card.style.opacity=v?'1':'0';card.style.transform=v?'none':'translateY(14px)';}
+function fill(){
+var d=ex[di];
+el('dmTitle').textContent=d.title;el('dmSub').textContent=d.sub;el('dmPage').textContent=d.page;
+var tg=el('dmTag');tg.textContent=d.tag;tg.style.color=d.col;tg.style.background=d.bg;
+var ic=el('dmIc');ic.style.color=d.col;ic.style.background=d.bg;
+var sv=ic.querySelector('svg');sv.setAttribute('fill',d.f);sv.setAttribute('stroke',d.s);sv.querySelector('path').setAttribute('d',d.d);
+}
+function next(){di=(di+1)%ex.length;dn=0;typed.textContent='';fill();}
+function step(){
+var t=ex[di].t;
+if(reduce()){typed.textContent=t;show(true);setTimeout(function(){next();step();},3500);return;}
+if(dn<t.length){dn++;typed.textContent=t.slice(0,dn);setTimeout(step,45+Math.random()*45);return;}
+send.style.transform='scale(.86)';
+setTimeout(function(){
+send.style.transform='scale(1)';typed.textContent='';show(true);
+setTimeout(function(){show(false);setTimeout(function(){next();step();},500);},2600);
+},250);
+}
+setTimeout(step,600);
+})();
+</script>
+
+</body>
+</html>
