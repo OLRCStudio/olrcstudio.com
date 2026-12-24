@@ -9,6 +9,13 @@
 <link rel="canonical" href="https://olrcstudio.com/">
 <link rel="alternate" hreflang="fr" href="https://olrcstudio.com/">
 <link rel="alternate" hreflang="en" href="https://olrcstudio.com/en/">
+<link rel="alternate" hreflang="de" href="https://olrcstudio.com/de/">
+<link rel="alternate" hreflang="es" href="https://olrcstudio.com/es/">
+<link rel="alternate" hreflang="it" href="https://olrcstudio.com/it/">
+<link rel="alternate" hreflang="pt" href="https://olrcstudio.com/pt/">
+<link rel="alternate" hreflang="ru" href="https://olrcstudio.com/ru/">
+<link rel="alternate" hreflang="zh" href="https://olrcstudio.com/zh/">
+<link rel="alternate" hreflang="ja" href="https://olrcstudio.com/ja/">
 <link rel="alternate" hreflang="x-default" href="https://olrcstudio.com/">
 <meta name="theme-color" content="#F7F4EE">
 <meta name="application-name" content="PAMYA">
@@ -44,6 +51,7 @@ a{color:#1F2A44}a:hover{color:#8A6D2B}
 .cf{position:relative;--w:min(86vw, 560px, calc((100svh - 156px) / 2.105));margin:0 calc(-1 * max(16px, 2vw))}
 .cf-track{display:flex;overflow:hidden;padding:8px calc(50% - var(--w) / 2) 0;scrollbar-width:none;outline:none}
 .cf-track::-webkit-scrollbar{display:none}
+.cf-track{touch-action:pan-y;cursor:grab}
 .cf-item{flex:0 0 var(--w);cursor:pointer}
 .cf-in{transform-origin:50% 40%;will-change:transform,filter}
 .cf::before,.cf::after{content:"";position:absolute;top:0;bottom:0;width:18%;z-index:2;pointer-events:none}
@@ -331,7 +339,7 @@ a{color:#1F2A44}a:hover{color:#8A6D2B}
 </section>
 
 <footer style="max-width:1160px;margin:0 auto;padding:32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#5A6478">
-<p style="margin:0">© 2026 OLRC Studio · PAMYA</p><nav class="lang-sw" aria-label="Language" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:14px"><span aria-current="true" style="font-weight:600;color:#1F2A44">Français</span><a href="/en/" hreflang="en" lang="en" style="color:#5A6478;text-decoration:none">English</a></nav>
+<p style="margin:0">© 2026 OLRC Studio · PAMYA</p><nav class="lang-sw" aria-label="Language" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:14px"><span aria-current="true" style="font-weight:600;color:#1F2A44">Français</span><a href="/en/" hreflang="en" lang="en" style="color:#5A6478;text-decoration:none">English</a><a href="/de/" hreflang="de" lang="de" style="color:#5A6478;text-decoration:none">Deutsch</a><a href="/es/" hreflang="es" lang="es" style="color:#5A6478;text-decoration:none">Español</a><a href="/it/" hreflang="it" lang="it" style="color:#5A6478;text-decoration:none">Italiano</a><a href="/pt/" hreflang="pt" lang="pt" style="color:#5A6478;text-decoration:none">Português</a><a href="/ru/" hreflang="ru" lang="ru" style="color:#5A6478;text-decoration:none">Русский</a><a href="/zh/" hreflang="zh" lang="zh" style="color:#5A6478;text-decoration:none">中文</a><a href="/ja/" hreflang="ja" lang="ja" style="color:#5A6478;text-decoration:none">日本語</a></nav>
 <a href="conditions.html" style="color:#5A6478">Conditions d'utilisation et confidentialité</a>
 </footer>
 </div>
@@ -394,12 +402,21 @@ if(cfC!==cfT)cfR=requestAnimationFrame(cfAnim);
 }
 function go(i){
 var n=items().length;if(n<2)return;
-var k=Math.min(n-1,Math.max(0,i)),g=range();if(g.span<=10)return;
+var k=Math.min(n-1,Math.max(0,i)),g=range();if(g.span<=10){cfT=k;if(cfC===null)cfC=k;if(!cfR)cfR=requestAnimationFrame(cfAnim);return;}
 window.scrollTo({top:window.scrollY+g.r.top+g.span*k/(n-1),behavior:'smooth'});
 }
 function cur(){var mid=tr.scrollLeft+tr.clientWidth/2,best=0,bd=1e9;items().forEach(function(it,i){var dd=Math.abs(it.offsetLeft+it.offsetWidth/2-mid);if(dd<bd){bd=dd;best=i;}});return best;}
 if(tr){
-tr.addEventListener('click',function(e){var it=e.target.closest('[data-cf-item]');if(it)go(items().indexOf(it));});
+var drag=false,sx=null,sy=0,hx=0,hLock=0;
+tr.addEventListener('click',function(e){if(drag){drag=false;return;}var it=e.target.closest('[data-cf-item]');if(it)go(items().indexOf(it));});
+// Défilement horizontal : trackpad ou molette horizontale, glisser à la souris ou au doigt, flèches du clavier.
+tr.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();if(Date.now()<hLock)return;hx+=e.deltaX;if(Math.abs(hx)>40){go(cur()+(hx>0?1:-1));hx=0;hLock=Date.now()+450;}},{passive:false});
+tr.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;drag=false;});
+tr.addEventListener('pointermove',function(e){if(sx!==null&&Math.abs(e.clientX-sx)>8)drag=true;});
+tr.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(cur()+(dx<0?1:-1));});
+tr.addEventListener('pointercancel',function(){sx=null;});
+tr.addEventListener('dragstart',function(e){e.preventDefault();});
+tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1);}});
 var pv=document.querySelector('[data-cf-prev]'),nx=document.querySelector('[data-cf-next]');
 if(pv)pv.addEventListener('click',function(){go(cur()-1);});
 if(nx)nx.addEventListener('click',function(){go(cur()+1);});
